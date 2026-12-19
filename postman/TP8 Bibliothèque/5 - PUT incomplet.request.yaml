@@ -1,0 +1,13 @@
+$kind: http-request
+description: ""
+url: "{{base_url}}/livres/3"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "prix": 99
+    }
+order: 2502
