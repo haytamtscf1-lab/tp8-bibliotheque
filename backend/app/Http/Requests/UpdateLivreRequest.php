@@ -2,28 +2,18 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
-
-class UpdateLivreRequest extends FormRequest
+class UpdateLivreRequest extends StoreLivreRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return false;
-    }
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        $rules = parent::rules();
+
+        if ($this->isMethod('patch')) {
+            foreach ($rules as $champ => $regles) {
+                $rules[$champ] = ['sometimes', ...$regles];
+            }
+        }
+
+        return $rules;
     }
 }
