@@ -29,13 +29,19 @@ class LivreController extends Controller
         return new LivreResource($livre);
     }
 
-    public function update(UpdateLivreRequest $request, Livre $livre)
+       public function update(UpdateLivreRequest $request, Livre $livre)
     {
-        //
+        $livre->update($request->validated());
+
+        return new LivreResource($livre);
     }
 
     public function destroy(Livre $livre)
     {
-        //
+        $livre->delete();
+
+        return response()->json([
+            'message' => 'Livre supprimé avec succès.',
+        ], 200);
     }
 }
